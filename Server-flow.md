@@ -10,7 +10,7 @@ Clocking
 
 In server, packet and sample buffer pipelines are reading pipelines "clocked" by pipeline consumer. When consumer needs next sample buffer, it reads it from sample buffer pipeline. In turn, when one more packet is needed to fill next sample buffer at the beginning of sample buffer pipeline, next packet is read from packets pipeline.
 
-Pipeline components may perform some sort of buffering, delaying and replacing or adding new objects. As a result, when next object is read from a component, it may read zero, one, or multiple objects from next pipeline component.
+Pipeline components may perform some sort of buffering, delaying, transofrming or adding new objects. As a result, when next object is read from a component, it may read zero, one, or multiple objects from next pipeline component.
 
 Examples
 --------
