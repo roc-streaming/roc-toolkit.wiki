@@ -16,7 +16,7 @@ Examples
 --------
 
 * FEC decoder implements packet reader interface. When next object is requested from decoder, it reads all packets for current FEC block from next pipeline component, tries to repair lost packets, stores them in internal buffer and returns next available packet in current block.
-* Resampler implements sample buffer reader interface. When next sample buffer is requested from resampler, it performs scaling on input samples. E.g., if current scaling ratio is 2x, and N samples are requested from resampler, it reads N/2 samples from next pipeline component.
+* Resampler implements sample buffer reader interface. When next sample buffer is requested from resampler, it performs scaling on input samples. E.g., if current scaling ratio is 2x, and N samples are requested from resampler, it reads N/2 samples from next pipeline component and expands them to N output samples.
 
   In other words, the higher is scaling ratio, the rarely samples are read from sample buffer pipeline. In turn, the rarely packets are read from packet pipeline.
 
