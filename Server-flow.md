@@ -20,4 +20,4 @@ Examples
 
   In other words, the higher is scaling ratio, the rarely samples are read from sample buffer pipeline. In turn, the rarely packets are read from packet pipeline.
 
-  *Note:* in practice, scaling ratio is always near 1.0 and can never be as much as 2x.
+  *Note:* in practice, scaling ratio is always very close to 1.0 and can never be as much as 2x.
