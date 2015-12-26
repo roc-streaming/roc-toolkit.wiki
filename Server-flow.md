@@ -3,8 +3,6 @@ Overview
 
 When a datagram is received by server, it is stored in the datagram queue. Later, a higher level packet is constructed from it, and this packet subsequently passes through packet processing pipeline. Then, samples are extracted from packet to fill sample buffers, and again these buffers subsequently pass through sample processing pipeline. Finally, sample buffers are sent to sound card or output file.
 
-**TODO**: server flow diagram
-
 Clocking
 --------
 
@@ -21,3 +19,8 @@ Examples
   In other words, the higher is scaling ratio, the rarely samples are read from sample buffer pipeline. In turn, the rarely packets are read from packet pipeline.
 
   *Note:* in practice, scaling ratio is always very close to 1.0 and can never be as much as 2x.
+
+Pipeline
+--------
+
+**TODO**: activity diagram
