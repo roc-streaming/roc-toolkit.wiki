@@ -86,4 +86,4 @@ Target           | Description
 `target_openfec` | Enabled when OpenFEC is available.
 `target_sox`     | Enabled when SoX is available.
 
-Several target directories may contain alternative implementations of the same classes or functions, compatible at the source level. For example, `class SpinLock` could have independent implementations inside `target_posix` and `target_win32`.
+Several target directories may contain alternative implementations of the same classes or functions, compatible at the source level. For example, `class SpinLock` could have independent declarations and implementations inside `target_posix` and `target_win32`.
