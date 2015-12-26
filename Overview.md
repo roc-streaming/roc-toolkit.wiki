@@ -71,4 +71,19 @@ audio writer     | `roc_sndio`    | Reads sample buffers from queue and sends th
 Targets
 -------
 
-*TODO*
+Roc is targeted for multiple platforms and compilers. The major part of source code is platform-independent, however there are also parts that depend on platform or optional third-party libraries.
+
+To keep code base clean, all platform-dependent code is strictly isolated inside `target_` directories. Every such directory corresponds to a feature supported by target platform. When SCons builds the project, it determines target directories to use, depending on target platform and available third-party libraries.
+
+Every module can have its own target directories. Headers from all target directories in use are added to include path, and source files are added to build.
+
+Target           | Description
+---------------- | -----------
+`target_posix`   | Enabled when building for POSIX systems.
+`target_stdio`   | Enabled when standard input/output is supported in libc.
+`target_gnu`     | Enabled when GNU-compatible compiler is in use (GCC or clang).
+`target_uv`      | Enabled when libuv is available.
+`target_openfec` | Enabled when OpenFEC is available.
+`target_sox`     | Enabled when SoX is available.
+
+Several target directories may contain alternative implementations of the same classes or functions, compatible at the source level. For example, `class SpinLock` could have independent implementations inside `target_posix` and `target_win32`.
