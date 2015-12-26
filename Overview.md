@@ -1,5 +1,5 @@
-Design
-------
+Pipelines
+---------
 
 Roc's design is all about pipelines of connected *readers* or *writers*. This pattern is repeated on several levels:
 * when processing network datagrams;
