@@ -34,8 +34,8 @@ Module         | Description
 `roc_packet`   | Protocol-independent application layer packet processing (e.g. RTP).
 `roc_fec`      | FEC codecs. Acts at packet layer.
 `roc_audio`    | Audio stream processing.
-`roc_rtp`      | Implementation of packets using RTP.
-`roc_pipeline` | Client and server pipeline construction. Glues `roc_datagram`, `roc_packet`, `roc_fec`, and `roc_audio` together to convert audio stream to datagrams (client) or datagrams to audio stream (server).
+`roc_rtp`      | Implementation of packets for RTP.
+`roc_pipeline` | Client and server pipelines. Glues `roc_datagram`, `roc_packet`, `roc_fec`, and `roc_audio` together to convert audio stream to datagrams (client) or datagrams to audio stream (server).
 `roc_sndio`    | Sound I/O. Allows to read or write audio stream from/to file or device.
 `roc_netio`    | Network I/O. Allows to send or receive datagrams.
 
@@ -44,7 +44,29 @@ Module         | Description
 Threads
 -------
 
-*TODO*
+There are at most three threads, communicating strictly through thread-safe queues:
+* datagram queue;
+* sample buffer queue.
+
+**In client:**
+
+Thread           | Module         | Description
+---------------- | -------------- | ------------
+audio reader     | `roc_sndio`    | Reads audio stream from input file or device and writes it to sample buffer queue.
+client pipeline  | `roc_pipeline` | Reads sample buffers from queue, packs them into packets, composes datagrams from packets, and writes them to datagram queue.
+network sender   | `roc_netio`    | Reads datagrams from queue and sends them to server.
+
+**TODO:** activity diagram
+
+**In server:**
+
+Thread           | Module         | Description
+---------------- | -------------- | ------------
+network receiver | `roc_netio`    | Receives datagrams and writes them to datagram queue.
+server pipeline  | `roc_pipeline` | Reads datagrams from queue, parses packets from datagrams, reconstructs audio stream from packets, and writes it to sample buffer queue.
+audio writer     | `roc_sndio`    | Reads sample buffers from queue and sends them to output file or device.
+
+**TODO:** activity diagram
 
 Targets
 -------
