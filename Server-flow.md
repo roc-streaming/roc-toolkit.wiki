@@ -23,4 +23,4 @@ Examples
 Pipeline
 --------
 
-**TODO**: activity diagram
+**TODO**: add diagram with detailed server pipeline
