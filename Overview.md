@@ -8,12 +8,6 @@ Roc's design is all about pipelines of connected *readers* or *writers*. This pa
 
 Pipeline begins with a *producer* or a *queue*, and ends with a *consumer* or a *queue*. Producer and consumer are connected through a sequence of readers or writers, depending on pipeline direction.
 
-Flow
-----
-
-Data flow detailed:
-* [Server flow](https://github.com/roc-project/roc/wiki/Server-flow)
-
 Modules
 -------
 
@@ -56,8 +50,6 @@ audio reader     | `roc_sndio`    | Reads audio stream from input file or device
 client pipeline  | `roc_pipeline` | Reads sample buffers from queue, packs them into packets, composes datagrams from packets, and writes them to datagram queue.
 network sender   | `roc_netio`    | Reads datagrams from queue and sends them to server.
 
-**TODO:** activity diagram
-
 **In server:**
 
 Thread           | Module         | Description
@@ -66,7 +58,13 @@ network receiver | `roc_netio`    | Receives datagrams and writes them to datagr
 server pipeline  | `roc_pipeline` | Reads datagrams from queue, parses packets from datagrams, reconstructs audio stream from packets, and writes it to sample buffer queue.
 audio writer     | `roc_sndio`    | Reads sample buffers from queue and sends them to output file or device.
 
-**TODO:** activity diagram
+Flow
+----
+
+![client_server_flow](https://github.com/roc-project/roc/blob/master/doc/diagrams/client_server_flow.png)
+
+Data flow detailed:
+* [Server flow](https://github.com/roc-project/roc/wiki/Server-flow)
 
 Targets
 -------
