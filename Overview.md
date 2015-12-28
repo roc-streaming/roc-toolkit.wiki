@@ -33,7 +33,7 @@ Module         | Description
 `roc_sndio`    | Sound I/O. Allows to read or write audio stream from/to file or device.
 `roc_netio`    | Network I/O. Allows to send or receive datagrams.
 
-**TODO:** component diagram
+![modules](https://github.com/roc-project/roc/blob/master/doc/diagrams/modules.png)
 
 Threads
 -------
