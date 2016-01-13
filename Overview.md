@@ -33,7 +33,7 @@ Module         | Description
 `roc_sndio`    | Sound I/O. Allows to read or write audio stream from/to file or device.
 `roc_netio`    | Network I/O. Allows to send or receive datagrams.
 
-![modules](https://github.com/roc-project/roc/blob/master/doc/diagrams/modules.png)
+[![modules](https://github.com/roc-project/roc/blob/master/doc/diagrams/modules.png)](https://raw.githubusercontent.com/roc-project/roc/master/doc/diagrams/modules.png)
 
 Threads
 -------
@@ -61,7 +61,7 @@ audio writer     | `roc_sndio`    | Reads sample buffers from queue and sends th
 Flow
 ----
 
-![client_server_flow](https://github.com/roc-project/roc/blob/master/doc/diagrams/client_server_flow.png)
+[![client_server_flow](https://github.com/roc-project/roc/blob/master/doc/diagrams/client_server_flow.png)](https://raw.githubusercontent.com/roc-project/roc/master/doc/diagrams/client_server_flow.png)
 
 Data flow detailed:
 * [Server flow](https://github.com/roc-project/roc/wiki/Server-flow)
