@@ -17,10 +17,16 @@ This task is broken onto two parts:
 1. acquire frequencies factor — The Frequency Estimator;
 2. resample — The Resampler.
 
-Frequency estimator is on duty for reporting more or less credible frequencies factor to the resampler. There is an explanation of its method below. Resampler is continuously taking input samples and producing output samples a slightly faster or slower depending on its setting. So on from the top view frequency estimator talks to resampler how this host is faster or slower than sender and resampler compensates this bias in speeds.
+Frequency estimator is on duty for reporting more or less credible frequencies factor to the resampler. There is an explanation of its method below. Resampler is continuoysly taking input samples and producing output samples a littlebit faster or slower depending on its setting. So from the top view frequency estimator talks to resampler how this host is faster or slower than sender and resampler compensates this bias in speeds.
 
 ## Frequency estimator
 
-Receiver has to preserve some amount of samples in order to protect itself from long packets delays in network ([ [1] ](https://en.wikipedia.org/wiki/Packet_delay_variation), [ [2] ](https://en.wikipedia.org/wiki/Jitter)). So the income packet queue consists of the preserved packets that have not been requested to be played yet. Before start to play receiver accumulates few packets in that queue. The frequency estimator is fed with actual length of income queue measured in samples. Afterwhile the income queue begins to grow or diminish according to frequencies ratio. Frequency estimator detects that changes in queues length and tunes its output in order to adjust income queue length to its starting value.
+Receiver has to preserve some amount of samples in order to protect itself from long packets delays in network ([\[1\]](https://en.wikipedia.org/wiki/Packet_delay_variation), [\[2\]](https://en.wikipedia.org/wiki/Jitter)). So the income packet queue consists of the preserved packets that have not been requested to be played yet. Before start to play receiver accumulats few packets in that queue. The frequency estimator is fed with actual length of income queue measured in samples. Afterwhile the income queue begins to grow or diminish according to frequencies ratio. Frequency estimator detects that changes in queues length and tunes its output in order to adjust income queue length to its starting value.
 
 Frequency estimator directly drives resamplers ratio so it must do it smoothly that's why it downsamples input value in 100 times and its internal regulator is very inertial. 
+
+From the top view frequency estimator is just PI regulator with downsampled input. The input is length of income queue. The plant is resamplers input. The reference is defined in config. The more input differs from reference the more resamplers ratio differs from 1.0.
+
+## Resampler
+
+The main idea of current resamplers realization was taken from [this paper](https://ccrma.stanford.edu/~jos/resample/resample.pdf). It's hard pretty hard to compete with this paper in clarity so if you're fond of DSP and such kind of things I refer to this paper.
