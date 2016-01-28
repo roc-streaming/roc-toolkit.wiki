@@ -14,13 +14,13 @@ So roc needs to adjust somehow receivers frequency to sender. In order to do so 
 
 This task is broken onto two parts:
 
-1. acquire frequencies factor;
-2. resample.
+1. acquire frequencies factor — The Frequency Estimator;
+2. resample — The Resampler.
+
+Frequency estimator is on duty for reporting more or less credible frequencies factor to the resampler. There is an explanation of its method below. Resampler is continuously taking input samples and producing output samples a slightly faster or slower depending on its setting. So on from the top view frequency estimator talks to resampler how this host is faster or slower than sender and resampler compensates this bias in speeds.
 
 ## Frequency estimator
 
-Frequency estimator is on duty for reporting more or less credible frequencies factor. Here comes explanations of its method.
+Receiver has to preserve some amount of samples in order to protect itself from long packets delays in network ([ [1] ](https://en.wikipedia.org/wiki/Packet_delay_variation), [ [2] ](https://en.wikipedia.org/wiki/Jitter)). So the income packet queue consists of the preserved packets that have not been requested to be played yet. Before start to play receiver accumulates few packets in that queue. The frequency estimator is fed with actual length of income queue measured in samples. Afterwhile the income queue begins to grow or diminish according to frequencies ratio. Frequency estimator detects that changes in queues length and tunes its output in order to adjust income queue length to its starting value.
 
-Receiver has to preserve some amount of samples in order to protect itself from long packets delays in network ([ [1] ](https://en.wikipedia.org/wiki/Packet_delay_variation), [ [2] ](https://en.wikipedia.org/wiki/Jitter)). So the income packet queue consists of the preserved packets that have not been requested to be played yet. Before start to play receiver accumulats few packets in that queue and than it starts to play. The frequency estimator is fed with actual length of income queue measured in samples. Afterwhile the income queue begins to grow or diminish according to frequencies ratio and frequency estimator detects that and tunes its output in order to adjust income queue length to its starting value.
-
-Frequency estimator directly drives resamplers ratio so it must do it smoothly that's why it downsamples input value in 100 times and its internal regulator is very inertial.
+Frequency estimator directly drives resamplers ratio so it must do it smoothly that's why it downsamples input value in 100 times and its internal regulator is very inertial. 
