@@ -34,4 +34,6 @@ Frequency estimator directly affects sound quality. It must operate very smoothl
 
 ## Resampler
 
-The main idea of current resampler's implementation was taken from [this paper](https://ccrma.stanford.edu/~jos/resample/resample.pdf). It's pretty hard to compete with this paper in clarity so if you're fond of DSP and such kind of things I refer to this paper.
+The main idea of current resampler's implementation was taken from [this paper](https://ccrma.stanford.edu/~jos/resample/resample.pdf). It's pretty hard to compete with this paper in clarity so if you're fond of DSP and such kind of things I refer to this paper. It'd better to describe here details of an architecture and how it influences on other code.
+
+First of all every resamplers instance processes only one sounds channel
