@@ -34,6 +34,8 @@ Frequency estimator directly affects sound quality. It must operate very smoothl
 
 ## Resampler
 
-The main idea of current resampler's implementation was taken from [this paper](https://ccrma.stanford.edu/~jos/resample/resample.pdf). It's pretty hard to compete with this paper in clarity so if you're fond of DSP and such kind of things I refer to this paper. It'd better to describe here details of an architecture and how it influences on other code.
+The main idea of current resampler's implementation was taken from [this paper](https://ccrma.stanford.edu/~jos/resample/resample.pdf). It's pretty hard to compete with this paper in clarity so if you're fond of DSP and such kind of things I'll refer to this paper. It'd be better to describe architectures stuff here.
 
-First of all every resamplers instance processes only one sounds channel
+First of all every resampler's instance processes only one sound channel thus Roc runs two resamplers per conventional stereo session (it doens't support multi-channel audio for now).
+
+Readers convention is assumed across Roc's architecture and resampler is designed with this implication in mind. Its interface is just like conventional interface in packets pipeline (which is IPacketReader) but for bunch of samples — IStreamReader.
