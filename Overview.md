@@ -29,7 +29,7 @@ Module         | Description
 `roc_fec`      | FEC codecs. Acts at packet layer.
 `roc_audio`    | Audio stream processing.
 `roc_rtp`      | Implementation of packets for RTP.
-`roc_pipeline` | Client and server pipelines. Glues `roc_datagram`, `roc_packet`, `roc_fec`, and `roc_audio` together to convert audio stream to datagrams (client) or datagrams to audio stream (server).
+`roc_pipeline` | Sender and receiver pipelines. Glues `roc_datagram`, `roc_packet`, `roc_fec`, and `roc_audio` together to convert audio stream to datagrams (sender) or datagrams to audio stream (receiver).
 `roc_sndio`    | Sound I/O. Allows to read or write audio stream from/to file or device.
 `roc_netio`    | Network I/O. Allows to send or receive datagrams.
 
@@ -42,29 +42,29 @@ There are at most three threads, communicating strictly through thread-safe queu
 * datagram queue;
 * sample buffer queue.
 
-**In client:**
+**In sender:**
 
 Thread           | Module         | Description
 ---------------- | -------------- | ------------
 audio reader     | `roc_sndio`    | Reads audio stream from input file or device and writes it to sample buffer queue.
-client pipeline  | `roc_pipeline` | Reads sample buffers from queue, packs them into packets, composes datagrams from packets, and writes them to datagram queue.
-network sender   | `roc_netio`    | Reads datagrams from queue and sends them to server.
+sender pipeline  | `roc_pipeline` | Reads sample buffers from queue, packs them into packets, composes datagrams from packets, and writes them to datagram queue.
+network sender   | `roc_netio`    | Reads datagrams from queue and sends them to receiver.
 
-**In server:**
+**In receiver:**
 
-Thread           | Module         | Description
----------------- | -------------- | ------------
-network receiver | `roc_netio`    | Receives datagrams and writes them to datagram queue.
-server pipeline  | `roc_pipeline` | Reads datagrams from queue, parses packets from datagrams, reconstructs audio stream from packets, and writes it to sample buffer queue.
-audio writer     | `roc_sndio`    | Reads sample buffers from queue and sends them to output file or device.
+Thread            | Module         | Description
+----------------- | -------------- | ------------
+network receiver  | `roc_netio`    | Receives datagrams and writes them to datagram queue.
+receiver pipeline | `roc_pipeline` | Reads datagrams from queue, parses packets from datagrams, reconstructs audio stream from packets, and writes it to sample buffer queue.
+audio writer      | `roc_sndio`    | Reads sample buffers from queue and sends them to output file or device.
 
 Flow
 ----
 
-[![client_server_flow](https://github.com/roc-project/roc/blob/master/doc/diagrams/client_server_flow.png)](https://raw.githubusercontent.com/roc-project/roc/master/doc/diagrams/client_server_flow.png)
+[![sender_receiver_flow](https://github.com/roc-project/roc/blob/master/doc/diagrams/sender_receiver_flow.png)](https://raw.githubusercontent.com/roc-project/roc/master/doc/diagrams/sender_receiver_flow.png)
 
 Data flow detailed:
-* [Server flow](https://github.com/roc-project/roc/wiki/Server-flow)
+* [Receiver flow](https://github.com/roc-project/roc/wiki/Receiver-flow)
 
 Targets
 -------
