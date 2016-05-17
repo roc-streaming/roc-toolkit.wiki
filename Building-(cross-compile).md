@@ -50,10 +50,12 @@ $ scons host=arm-bcm2708hardfp-linux-gnueabi --with-3rdparty=uv,openfec,sox,cppu
 Alternatively, you can use [`rocproject/cross-raspberry`](https://hub.docker.com/r/rocproject/cross-raspberry/) Docker image, which contains [`raspberry/tools`](https://github.com/raspberrypi/tools) installed into `/opt/raspberry`.
 
 ```
-$ docker run -ti --rm -u "${UID}" -v "${PWD}:${PWD}" -w "${PWD}" rocproject/cross-raspberry \
-  bash -c 'PATH="/opt/raspberry/arm-bcm2708/arm-bcm2708hardfp-linux-gnueabi/bin:${PATH}"
-    scons -Q --enable-werror --with-3rdparty=uv,openfec,sox,cpputest \
-      host=arm-bcm2708hardfp-linux-gnueabi'
+$ docker run -ti --rm -u "${UID}" -v "${PWD}:${PWD}" -w "${PWD}" \
+  rocproject/cross-raspberry \
+  bash -c '
+    PATH="/opt/raspberry/arm-bcm2708/arm-bcm2708hardfp-linux-gnueabi/bin:${PATH}"
+      scons -Q --enable-werror --with-3rdparty=uv,openfec,sox,cpputest \
+        host=arm-bcm2708hardfp-linux-gnueabi'
 ```
 
 Banana Pi, Orange Pi (armv7)
