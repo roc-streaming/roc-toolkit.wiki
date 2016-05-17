@@ -1,5 +1,4 @@
-Raspberry Pi 1 (armv6)
-----------------------
+### Raspberry Pi 1 (armv6)
 
 Use `arm1176` cpu to emulate armv6.
 
@@ -11,8 +10,7 @@ $ LD_LIBRARY_PATH="${LIBS}" qemu-arm -L "${LIBS}" -cpu arm1176 \
     ./bin/arm-bcm2708hardfp-linux-gnueabi/roc-test-core
 ```
 
-Raspberry Pi 2 (armv7)
-----------------------
+### Raspberry Pi 2 (armv7)
 
 Use `cortex-a15` cpu to emulate armv7.
 
