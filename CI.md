@@ -12,7 +12,6 @@ Links:
 You can also run CI builds locally, e.g.:
 
 ```
-$ docker pull rocproject/ci-fedora
 $ docker run -ti --rm -u "${UID}" -v "${PWD}:${PWD}" -w "${PWD}" \
     rocproject/ci-fedora \
       scons --with-3rdparty=openfec,cpputest variant=debug test
