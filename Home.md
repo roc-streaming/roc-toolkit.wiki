@@ -1,7 +1,9 @@
-Howto
------
+Building
+--------
 
 * [Building (native)](https://github.com/roc-project/roc/wiki/Building-%28native%29)
+* [Building (cross compile)](https://github.com/roc-project/roc/wiki/Building-%28cross-compile%29)
+* [Using crossdev to build toolchains in Gentoo](https://github.com/roc-project/roc/wiki/Using-crossdev-to-build-toolchains-in-Gentoo)
 
 Internals
 ---------
