@@ -22,7 +22,7 @@ Raspberry Pi 1 (armv6)
 
 You can use prebuilt `arm-bcm2708` toolchain from [github.com/raspberry/tools](https://github.com/raspberrypi/tools) repo. BCM-2708 is a chip family used in Raspberry Pi Model A, B, A+, and B+. See [RPi Hardware](http://elinux.org/RPi_Hardware).
 
-**Building manually**
+**Manually**
 
 ```
 # for Roc
@@ -45,7 +45,7 @@ $ export \
 $ scons host=arm-bcm2708hardfp-linux-gnueabi --with-3rdparty=uv,openfec,sox,cpputest
 ```
 
-**Building in Docker**
+**Docker**
 
 Alternatively, you can use [`rocproject/cross-raspberry`](https://hub.docker.com/r/rocproject/cross-raspberry/) Docker image, which contains the same toolchain already installed into `/opt/raspberry`.
 
@@ -58,22 +58,12 @@ $ docker run -ti --rm -u "${UID}" -v "${PWD}:${PWD}" -w "${PWD}" \
         host=arm-bcm2708hardfp-linux-gnueabi'
 ```
 
-**Running in QEMU**
-
-You can also run compiled tools and tests in QEMU (use `arm1176` cpu to emulate armv6), e.g.:
-
-```
-$ LIBS="${TOOLCHAIN_DIR}/arm-bcm2708/arm-bcm2708-linux-gnueabi/arm-bcm2708-linux-gnueabi/sysroot/lib"
-$ LD_LIBRARY_PATH="${LIBS}" qemu-arm -L "${LIBS}" -cpu arm1176 \
-    ./bin/arm-bcm2708hardfp-linux-gnueabi/roc-test-core
-```
-
 Raspberry Pi 2, Banana Pi, Orange Pi (armv7)
 --------------------------------------------
 
 You can use prebuilt `linaro` toolchain from [Linaro project](http://www.linaro.org/downloads/). It provides toolchain for ARMv7, which is used in Raspberry Pi 2 and modern clones. See [RPi Hardware](http://elinux.org/RPi_Hardware) and [sunxi toolchains](http://linux-sunxi.org/Toolchain).
 
-**Building manually**
+**Manually**
 
 ```
 # for Roc
@@ -91,7 +81,7 @@ $ export PATH="${TOOLCHAIN_DIR}/gcc-linaro-4.9-2016.02-x86_64_arm-linux-gnueabih
 $ scons host=arm-linux-gnueabihf --with-3rdparty=uv,openfec,sox,cpputest
 ```
 
-**Building in Docker**
+**Docker**
 
 Alternatively, you can use [`rocproject/cross-linaro`](https://hub.docker.com/r/rocproject/cross-linaro/) Docker image, which contains the same toolchain already installed into `/opt/linaro`.
 
@@ -102,16 +92,6 @@ $ docker run -ti --rm -u "${UID}" -v "${PWD}:${PWD}" -w "${PWD}" \
     PATH="/opt/linaro/bin/bin:${PATH}"
       scons -Q --enable-werror --with-3rdparty=uv,openfec,sox,cpputest \
         host=arm-linux-gnueabihf'
-```
-
-**Running in QEMU**
-
-You can also run compiled tools and tests in QEMU (use `cortex-a15` cpu to emulate armv7), e.g.:
-
-```
-$ LIBS="${TOOLCHAIN_DIR}/arm-linux-gnueabihf/libc/lib"
-$ LD_LIBRARY_PATH="${LIBS}" qemu-arm -L "${LIBS}" -cpu cortex-a15 \
-    ./bin/arm-linux-gnueabihf/roc-test-core
 ```
 
 Ubuntu and Debian armhf (armv7)
