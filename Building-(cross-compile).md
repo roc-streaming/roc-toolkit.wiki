@@ -63,7 +63,7 @@ $ docker run -ti --rm -u "${UID}" -v "${PWD}:${PWD}" -w "${PWD}" \
 You can also run compiled tools and tests in QEMU (use `arm1176` cpu to emulate armv6), e.g.:
 
 ```
-$ export LIBS="${TOOLCHAIN_DIR}/arm-bcm2708/arm-bcm2708-linux-gnueabi/arm-bcm2708-linux-gnueabi/sysroot/lib"
+$ LIBS="${TOOLCHAIN_DIR}/arm-bcm2708/arm-bcm2708-linux-gnueabi/arm-bcm2708-linux-gnueabi/sysroot/lib"
 $ LD_LIBRARY_PATH="${LIBS}" qemu-arm -L "${LIBS}" -cpu arm1176 \
     ./bin/arm-bcm2708hardfp-linux-gnueabi/roc-test-core
 ```
@@ -109,7 +109,7 @@ $ docker run -ti --rm -u "${UID}" -v "${PWD}:${PWD}" -w "${PWD}" \
 You can also run compiled tools and tests in QEMU (use `cortex-a15` cpu to emulate armv7), e.g.:
 
 ```
-$ export LIBS="${TOOLCHAIN_DIR}/arm-linux-gnueabihf/libc/lib"
+$ LIBS="${TOOLCHAIN_DIR}/arm-linux-gnueabihf/libc/lib"
 $ LD_LIBRARY_PATH="${LIBS}" qemu-arm -L "${LIBS}" -cpu cortex-a15 \
     ./bin/arm-linux-gnueabihf/roc-test-core
 ```
