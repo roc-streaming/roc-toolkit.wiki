@@ -18,7 +18,7 @@ If you're using Gentoo, you can also use `crossdev`, see details [here](https://
 Raspberry Pi 1 (armv6)
 ----------------------
 
-You can use prebuilt `arm-bcm2708` toolchain from [`raspberry/tools`](https://github.com/raspberrypi/tools) repo. BCM-2709 is a chip family [used in](http://elinux.org/RPi_Hardware) Raspberry Pi Model A, B, A+, and B+.
+You can use prebuilt `arm-bcm2708` toolchain from [`raspberry/tools`](https://github.com/raspberrypi/tools) repo. BCM-2708 is a chip family [used in](http://elinux.org/RPi_Hardware) Raspberry Pi Model A, B, A+, and B+.
 
 ```
 # for Roc
