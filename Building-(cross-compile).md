@@ -47,7 +47,7 @@ $ scons host=arm-bcm2708hardfp-linux-gnueabi --with-3rdparty=uv,openfec,sox,cppu
 
 **Docker**
 
-Alternatively, you can use [`rocproject/cross-raspberry`](https://hub.docker.com/r/rocproject/cross-raspberry/) Docker image, which contains [`raspberry/tools`](https://github.com/raspberrypi/tools) installed into `/opt/raspberry`.
+Alternatively, you can use [`rocproject/cross-raspberry`](https://hub.docker.com/r/rocproject/cross-raspberry/) Docker image, which contains the same toolchain already installed into `/opt/raspberry`.
 
 ```
 $ docker run -ti --rm -u "${UID}" -v "${PWD}:${PWD}" -w "${PWD}" \
