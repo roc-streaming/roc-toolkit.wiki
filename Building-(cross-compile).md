@@ -1,9 +1,19 @@
 Table of contents
 -----------------
 
+* [Overview](#overview)
 * [Raspberry Pi 1](#raspberry-pi-1-armv6)
 * [Orange Pi](#orange-pi-armv7)
 * [Ubuntu and Debian armhf](#ubuntu-and-debian-armhf-armv7)
+
+Overview
+--------
+
+Basically, all you need to cross-compile Roc is a proper toolchain.
+
+You can build toolchain manually or using tools like [crosstool-ng](http://crosstool-ng.org/) and [buildroot](https://buildroot.org/), or you can download a prebuilt toolchain. This page describes several common cases.
+
+If you're using Gentoo, you can also use `crossdev`, see details [here](https://github.com/roc-project/roc/wiki/Using-crossdev-to-build-toolchains-in-Gentoo).
 
 Raspberry Pi 1 (armv6)
 ----------------------
@@ -28,10 +38,8 @@ $ export \
   PATH="${TOOLCHAIN_DIR}/arm-bcm2708/arm-bcm2708hardfp-linux-gnueabi/bin:${PATH}"
 
 # build Roc
-$ 
+$ scons host=arm-bcm2708hardfp-linux-gnueabi --with-3rdparty=uv,openfec,sox,cpputest
 ```
-
-*TODO*
 
 Orange Pi (armv7)
 -----------------
