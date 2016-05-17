@@ -31,5 +31,5 @@ Image                        | Based on        | Platforms   | Compilers
 `rocproject/ci-centos:5`     | `centos:5`      | x86_64      | gcc-4.1
 `rocproject/ci-centos:7`     | `centos:7`      | x86_64      | *default*
 `rocproject/ci-empty`        | `ubuntu:16.04`  | x86_64      | *default*
-`rocproject/cross-raspberry` | `debian:stable` | armv6       | arm-bcm2708hardfp-linux-gnueabi-gcc-4.7
-`rocproject/cross-linaro`    | `debian:stable` | armv7       | arm-linux-gnueabihf-gcc-4.9
+`rocproject/cross-raspberry` | `debian:stable` | armv6       | gcc-4.7
+`rocproject/cross-linaro`    | `debian:stable` | armv7       | gcc-4.9
