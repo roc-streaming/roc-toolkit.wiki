@@ -3,7 +3,7 @@ Table of contents
 
 * [Overview](#overview)
 * [Raspberry Pi 1](#raspberry-pi-1-armv6)
-* [Banana Pi, Orange Pi](#banana-pi-orange-pi-armv7)
+* [Raspberry Pi 2, Banana Pi, Orange Pi](#raspberry-pi-2-banana-pi-orange-pi-armv7)
 * [Ubuntu and Debian armhf](#ubuntu-and-debian-armhf-armv7)
 
 Overview
@@ -20,7 +20,7 @@ If you don't want Roc to build its dependencies automatically, don't use `--with
 Raspberry Pi 1 (armv6)
 ----------------------
 
-You can use prebuilt `arm-bcm2708` toolchain from [`raspberry/tools`](https://github.com/raspberrypi/tools) repo. BCM-2708 is a chip family [used in](http://elinux.org/RPi_Hardware) Raspberry Pi Model A, B, A+, and B+.
+You can use prebuilt `arm-bcm2708` toolchain from [github.com/raspberry/tools](https://github.com/raspberrypi/tools) repo. BCM-2708 is a chip family used in Raspberry Pi Model A, B, A+, and B+. See [RPi Hardware](http://elinux.org/RPi_Hardware).
 
 **Manually**
 
@@ -58,10 +58,42 @@ $ docker run -ti --rm -u "${UID}" -v "${PWD}:${PWD}" -w "${PWD}" \
         host=arm-bcm2708hardfp-linux-gnueabi'
 ```
 
-Banana Pi, Orange Pi (armv7)
-----------------------------
+Raspberry Pi 2, Banana Pi, Orange Pi (armv7)
+--------------------------------------------
 
-*TODO*
+You can use prebuilt `linaro` toolchain from [Linaro project](http://www.linaro.org/downloads/). It provides toolchain for ARMv7, which is used in Raspberry Pi 2 and modern clones. See [RPi Hardware](http://elinux.org/RPi_Hardware) and [sunxi toolchains](http://linux-sunxi.org/Toolchain).
+
+**Manually**
+
+```
+# for Roc
+$ apt-get install g++ scons gengetopt
+
+# for 3rd-parties
+$ apt-get install libtool autoconf automake make cmake
+
+# download toolchain
+$ wget http://releases.linaro.org/components/toolchain/binaries/4.9-2016.02/arm-linux-gnueabihf/gcc-linaro-4.9-2016.02-x86_64_arm-linux-gnueabihf.tar.xz
+$ tar -C ${TOOLCHAIN_DIR} -Jf gcc-linaro-4.9-2016.02-x86_64_arm-linux-gnueabihf.tar.xz
+$ export \
+  PATH="${TOOLCHAIN_DIR}/gcc-linaro-4.9-2016.02-x86_64_arm-linux-gnueabihf/bin:${PATH}"
+
+# build Roc
+$ scons host=arm-linux-gnueabihf --with-3rdparty=uv,openfec,sox,cpputest
+```
+
+**Docker**
+
+Alternatively, you can use [`rocproject/cross-linaro`](https://hub.docker.com/r/rocproject/cross-linaro/) Docker image, which contains the same toolchain already installed into `/opt/linaro`.
+
+```
+$ docker run -ti --rm -u "${UID}" -v "${PWD}:${PWD}" -w "${PWD}" \
+  rocproject/cross-linaro \
+  bash -c '
+    PATH="/opt/linaro/bin/bin:${PATH}"
+      scons -Q --enable-werror --with-3rdparty=uv,openfec,sox,cpputest \
+        host=arm-linux-gnueabihf'
+```
 
 Ubuntu and Debian armhf (armv7)
 -------------------------------
