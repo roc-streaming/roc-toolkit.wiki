@@ -15,7 +15,8 @@ Linux
 **Ubuntu 15.10 and later**
 
     # for Roc
-    $ apt-get install g++ pkg-config scons gengetopt libuv1-dev libsox-dev libcpputest-dev
+    $ apt-get install g++ pkg-config scons gengetopt \
+        libuv1-dev libsox-dev libcpputest-dev
 
     # for 3rd-parties
     $ apt-get install make cmake
