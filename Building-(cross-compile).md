@@ -3,7 +3,7 @@ Table of contents
 
 * [Overview](#overview)
 * [Raspberry Pi 1](#raspberry-pi-1-armv6)
-* [Banana Pi, Orange Pi](#banana-pi-orange-pi-armv7)
+* [Banana Pi, Orange Pi](#banana-pi-and-orange-pi-armv7)
 * [Ubuntu and Debian armhf](#ubuntu-and-debian-armhf-armv7)
 
 Overview
@@ -43,8 +43,8 @@ $ export \
 $ scons host=arm-bcm2708hardfp-linux-gnueabi --with-3rdparty=uv,openfec,sox,cpputest
 ```
 
-Banana Pi, Orange Pi (armv7)
-----------------------------
+Banana Pi and Orange Pi (armv7)
+-------------------------------
 
 *TODO*
 
