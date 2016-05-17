@@ -13,9 +13,11 @@ Basically, all you need to cross-compile Roc is a proper toolchain.
 
 You can build toolchain manually or using tools like [crosstool-ng](http://crosstool-ng.org/) and [buildroot](https://buildroot.org/), or you can download a prebuilt toolchain. This page describes several common cases.
 
-If you're using Gentoo, you can also use `crossdev`, see details on our [crossdev page](https://github.com/roc-project/roc/wiki/Using-crossdev-to-build-toolchains-in-Gentoo).
+If you're using Gentoo, you can also use `crossdev`, see [Using crossdev to build toolchains in Gentoo](https://github.com/roc-project/roc/wiki/Using-crossdev-to-build-toolchains-in-Gentoo).
 
 If you don't want Roc to build its dependencies automatically, don't use `--with-3rdparty` option. Use `CXXFLAGS` and `LDFLAGS` instead and provide paths to externally built dependencies. See [INSTALL](https://github.com/roc-project/roc/blob/master/INSTALL.md) for details.
+
+If you want to run compiled tests or tools locally, see also [Emulating ARM in QEMU](https://github.com/roc-project/roc/wiki/Emulating-ARM-in-QEMU).
 
 Raspberry Pi 1 (armv6)
 ----------------------
