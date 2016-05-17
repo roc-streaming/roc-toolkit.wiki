@@ -13,8 +13,9 @@ You can also run CI builds locally, e.g.:
 
 ```
 $ docker pull rocproject/ci-fedora
-$ docker run -ti --rm -u "${UID}" -v "${PWD}:${PWD}" -w "${PWD}" rocproject/ci-fedora \
-    scons --with-3rdparty=openfec,cpputest variant=debug test
+$ docker run -ti --rm -u "${UID}" -v "${PWD}:${PWD}" -w "${PWD}" \
+    rocproject/ci-fedora \
+      scons --with-3rdparty=openfec,cpputest variant=debug test
 ```
 
 Docker images contain uptodate distros with preinstalled dependencies. They are triggered for rebuilt automatically when `Dockerfile` on GitHub changes or mainline docker image is updated. E.g., `ci-fedora` is updated when official `fedora` docker image is updated.
