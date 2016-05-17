@@ -15,6 +15,8 @@ You can build toolchain manually or using tools like [crosstool-ng](http://cross
 
 If you're using Gentoo, you can also use `crossdev`, see details [here](https://github.com/roc-project/roc/wiki/Using-crossdev-to-build-toolchains-in-Gentoo).
 
+If you don't want Roc to build its dependencies automatically, don't use `--with-3rdparty` option. Use `CXXFLAGS` and `LDFLAGS` instead and provide paths to externally built dependencies. See [INSTALL](https://github.com/roc-project/roc/blob/master/INSTALL.md) for details.
+
 Raspberry Pi 1 (armv6)
 ----------------------
 
