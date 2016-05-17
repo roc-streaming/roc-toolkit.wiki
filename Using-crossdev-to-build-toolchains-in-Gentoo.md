@@ -1,10 +1,10 @@
-### Raspberry Pi A (armv6)
+### Raspberry Pi 1 (armv6)
 
 It's simple:
 
     crossdev -S -v -t armv6j-hardfloat-linux-gnueabi --libc '=2.19*'
 
-### Orange Pi One (armv7)
+### Orange Pi (armv7)
 
 1. Add `toolchain` overlay
 
