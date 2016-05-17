@@ -8,7 +8,7 @@ Table of contents
 Raspberry Pi 1 (armv6)
 ----------------------
 
-You can use prebuilt `arm-bcm2708` toolchain from [`raspberry/tools`](https://github.com/raspberrypi/tools) repo. BCM-2709 is a chip family [used for](http://elinux.org/RPi_Hardware) Raspberry Pi Model A, B, A+, and B+.
+You can use prebuilt `arm-bcm2708` toolchain from [`raspberry/tools`](https://github.com/raspberrypi/tools) repo. BCM-2709 is a chip family [used in](http://elinux.org/RPi_Hardware) Raspberry Pi Model A, B, A+, and B+.
 
 ```
 # for Roc
@@ -24,7 +24,8 @@ $ apt-get install -y libstdc++6:i386 libgcc1:i386 zlib1g:i386
 
 # download toolchain
 $ git clone https://github.com/raspberrypi/tools.git ${TOOLCHAIN_DIR}
-$ export PATH="${TOOLCHAIN_DIR}/arm-bcm2708/arm-bcm2708hardfp-linux-gnueabi/bin:${PATH}"
+$ export \
+  PATH="${TOOLCHAIN_DIR}/arm-bcm2708/arm-bcm2708hardfp-linux-gnueabi/bin:${PATH}"
 
 # build Roc
 $ 
