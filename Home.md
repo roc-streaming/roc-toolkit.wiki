@@ -13,5 +13,5 @@
 
 ### Developing
 
-* [Coding guidelines](https://github.com/roc-project/roc/wiki/Manifesto)
+* [Coding guidelines](https://github.com/roc-project/roc/wiki/Coding-guidelines)
 * [Continuous integration](https://github.com/roc-project/roc/wiki/Continuous-integration)
