@@ -2,7 +2,7 @@ Table of contents
 -----------------
 
 * [Raspberry Pi 1](#raspberry-pi-1-armv6)
-* [Orange Pi One](#orange-pi-one-armv7)
+* [Orange Pi](#orange-pi-armv7)
 * [Ubuntu and Debian armhf](#ubuntu-and-debian-armhf-armv7)
 
 Raspberry Pi 1 (armv6)
