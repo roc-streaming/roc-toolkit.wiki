@@ -22,6 +22,8 @@ Raspberry Pi 1 (armv6)
 
 You can use prebuilt `arm-bcm2708` toolchain from [`raspberry/tools`](https://github.com/raspberrypi/tools) repo. BCM-2708 is a chip family [used in](http://elinux.org/RPi_Hardware) Raspberry Pi Model A, B, A+, and B+.
 
+**Manually**
+
 ```
 # for Roc
 $ apt-get install g++ scons gengetopt
@@ -41,6 +43,17 @@ $ export \
 
 # build Roc
 $ scons host=arm-bcm2708hardfp-linux-gnueabi --with-3rdparty=uv,openfec,sox,cpputest
+```
+
+**Docker**
+
+Alternatively, you can use [`rocproject/cross-raspberry`](https://hub.docker.com/r/rocproject/cross-raspberry/) Docker image, which contains [`raspberry/tools`](https://github.com/raspberrypi/tools) installed into `/opt/raspberry`.
+
+```
+$ docker run -ti --rm -u "${UID}" -v "${PWD}:${PWD}" -w "${PWD}" rocproject/cross-raspberry \
+  bash -c 'PATH="/opt/raspberry/arm-bcm2708/arm-bcm2708hardfp-linux-gnueabi/bin:${PATH}"
+    scons -Q --enable-werror --with-3rdparty=uv,openfec,sox,cpputest \
+      host=arm-bcm2708hardfp-linux-gnueabi'
 ```
 
 Banana Pi, Orange Pi (armv7)
