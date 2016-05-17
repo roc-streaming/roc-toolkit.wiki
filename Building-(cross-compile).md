@@ -60,7 +60,7 @@ $ docker run -ti --rm -u "${UID}" -v "${PWD}:${PWD}" -w "${PWD}" \
 
 **Running in QEMU**
 
-You can also run compiled tools and tests in QEMU, e.g.:
+You can also run compiled tools and tests in QEMU (use `arm1176` cpu to emulate armv6), e.g.:
 
 ```
 $ export LIBS="${TOOLCHAIN_DIR}/arm-bcm2708/arm-bcm2708-linux-gnueabi/arm-bcm2708-linux-gnueabi/sysroot/lib"
@@ -102,6 +102,16 @@ $ docker run -ti --rm -u "${UID}" -v "${PWD}:${PWD}" -w "${PWD}" \
     PATH="/opt/linaro/bin/bin:${PATH}"
       scons -Q --enable-werror --with-3rdparty=uv,openfec,sox,cpputest \
         host=arm-linux-gnueabihf'
+```
+
+**Running in QEMU**
+
+You can also run compiled tools and tests in QEMU (use `cortex-a15` cpu to emulate armv7), e.g.:
+
+```
+$ export LIBS="${TOOLCHAIN_DIR}/arm-linux-gnueabihf/libc/lib"
+$ LD_LIBRARY_PATH="${LIBS}" qemu-arm -L "${LIBS}" -cpu cortex-a15 \
+    ./bin/arm-linux-gnueabihf/roc-test-core
 ```
 
 Ubuntu and Debian armhf (armv7)
