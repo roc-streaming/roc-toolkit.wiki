@@ -1,3 +1,8 @@
+Howto
+-----
+
+* [Building (native)](https://github.com/roc-project/roc/wiki/Building-%28native%29)
+
 Internals
 ---------
 
