@@ -4,7 +4,7 @@ It's simple:
 
     crossdev -S -v -t armv6j-hardfloat-linux-gnueabi --libc '=2.19*'
 
-### Orange Pi (armv7)
+### Raspberry Pi 2, Banana Pi, Orange Pi (armv7)
 
 1. Add `toolchain` overlay
 
