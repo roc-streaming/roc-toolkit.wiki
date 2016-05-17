@@ -1,7 +1,7 @@
 Table of contents
 -----------------
 
-* [Linux](#Linux)
+* [Linux](#linux)
 
 Linux
 -----
