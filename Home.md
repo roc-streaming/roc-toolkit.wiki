@@ -11,6 +11,7 @@
 * [Receiver flow](https://github.com/roc-project/roc/wiki/Receiver-flow)
 * [Frequency estimator and resampler](https://github.com/roc-project/roc/wiki/Resampling)
 
-### Coding
+### Developing
 
-* [Manifesto](https://github.com/roc-project/roc/wiki/Manifesto)
+* [Coding guidelines](https://github.com/roc-project/roc/wiki/Manifesto)
+* [Continuous integration](https://github.com/roc-project/roc/wiki/Continuous-integration)
