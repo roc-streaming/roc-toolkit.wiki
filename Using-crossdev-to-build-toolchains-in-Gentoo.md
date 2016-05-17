@@ -28,7 +28,9 @@ It's simple:
         +CFLAGS += -fno-stack-protector
         ^D
 
-    We need `-fno-stack-protector` flag to build our Glibc with recent GCC. See details here: [1](https://sourceware.org/ml/libc-help/2008-07/msg00075.html), [2](http://klaig.blogspot.ru/2011/07/how-to-apply-user-patches-in-portage.html).
+    We need `-fno-stack-protector` flag to build our Glibc with recent GCC.
+
+    See details here: [1](https://sourceware.org/ml/libc-help/2008-07/msg00075.html), [2](http://klaig.blogspot.ru/2011/07/how-to-apply-user-patches-in-portage.html).
 
 4. Finally build a toolchain!
 
