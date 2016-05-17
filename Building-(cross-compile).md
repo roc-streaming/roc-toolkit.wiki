@@ -22,7 +22,7 @@ Raspberry Pi 1 (armv6)
 
 You can use prebuilt `arm-bcm2708` toolchain from [github.com/raspberry/tools](https://github.com/raspberrypi/tools) repo. BCM-2708 is a chip family used in Raspberry Pi Model A, B, A+, and B+. See [RPi Hardware](http://elinux.org/RPi_Hardware).
 
-**Manually**
+**Building manually**
 
 ```
 # for Roc
@@ -45,7 +45,7 @@ $ export \
 $ scons host=arm-bcm2708hardfp-linux-gnueabi --with-3rdparty=uv,openfec,sox,cpputest
 ```
 
-**Docker**
+**Building in Docker**
 
 Alternatively, you can use [`rocproject/cross-raspberry`](https://hub.docker.com/r/rocproject/cross-raspberry/) Docker image, which contains the same toolchain already installed into `/opt/raspberry`.
 
@@ -56,6 +56,16 @@ $ docker run -ti --rm -u "${UID}" -v "${PWD}:${PWD}" -w "${PWD}" \
     PATH="/opt/raspberry/arm-bcm2708/arm-bcm2708hardfp-linux-gnueabi/bin:${PATH}"
       scons -Q --enable-werror --with-3rdparty=uv,openfec,sox,cpputest \
         host=arm-bcm2708hardfp-linux-gnueabi'
+```
+
+**Running in QEMU**
+
+You can also run compiled tools and tests in QEMU, e.g.:
+
+```
+$ export \
+  LIBS="${TOOLCHAIN_DIR}/arm-bcm2708/arm-bcm2708-linux-gnueabi/arm-bcm2708-linux-gnueabi/sysroot/lib"
+$ LD_LIBRARY_PATH="${LIBS}" qemu-arm -L "${LIBS}" -cpu arm1176 ./bin/arm-bcm2708hardfp-linux-gnueabi/roc-test-core
 ```
 
 Raspberry Pi 2, Banana Pi, Orange Pi (armv7)
