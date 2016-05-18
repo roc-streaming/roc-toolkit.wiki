@@ -57,7 +57,8 @@ $ docker run -ti --rm -u "${UID}" -v "${PWD}:${PWD}" -w "${PWD}" \
   bash -c '
     TOOLCHAIN="arm-bcm2708hardfp-linux-gnueabi"; \
     PATH="/opt/toolchains/${TOOLCHAIN}/bin:${PATH}"
-      scons -Q --enable-werror --with-3rdparty=uv,openfec,sox,cpputest host=${TOOLCHAIN}'
+      scons -Q --enable-werror --with-3rdparty=uv,openfec,sox,cpputest \
+        host=${TOOLCHAIN}'
 ```
 
 Raspberry Pi 2, Banana Pi, Orange Pi (armv7)
@@ -93,7 +94,8 @@ $ docker run -ti --rm -u "${UID}" -v "${PWD}:${PWD}" -w "${PWD}" \
   bash -c '
     TOOLCHAIN="arm-linux-gnueabihf"; \
     PATH="/opt/toolchains/${TOOLCHAIN}/bin:${PATH}"
-      scons -Q --enable-werror --with-3rdparty=uv,openfec,sox,cpputest host=${TOOLCHAIN}'
+      scons -Q --enable-werror --with-3rdparty=uv,openfec,sox,cpputest \
+        host=${TOOLCHAIN}'
 ```
 
 Ubuntu and Debian armhf (armv7)
