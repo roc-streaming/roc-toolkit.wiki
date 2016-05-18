@@ -5,8 +5,8 @@ Use `arm1176` cpu to emulate armv6.
 If you are using `arm-bcm270` toolchain, as described [here](https://github.com/roc-project/roc/wiki/Building-%28cross-compile%29#raspberry-pi-1-armv6):
 
 ```
-$ LIBS="${TOOLCHAIN_DIR}/arm-bcm2708/arm-bcm2708-linux-gnueabi/arm-bcm2708-linux-gnueabi/sysroot/lib"
-$ LD_LIBRARY_PATH="${LIBS}" qemu-arm -L "${LIBS}" -cpu arm1176 ./executable
+$ SYSROOT="..../arm-bcm2708hardfp-linux-gnueabi/arm-bcm2708hardfp-linux-gnueabi"
+$ LD_LIBRARY_PATH="${SYSROOT}/lib" qemu-arm -L "${SYSROOT}" -cpu arm1176 ./executable
 ```
 
 ### Raspberry Pi 2 (armv7)
