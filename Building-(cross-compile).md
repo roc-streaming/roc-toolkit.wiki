@@ -55,9 +55,9 @@ Alternatively, you can use [`rocproject/cross-raspberry`](https://hub.docker.com
 $ docker run -ti --rm -u "${UID}" -v "${PWD}:${PWD}" -w "${PWD}" \
   rocproject/cross-raspberry \
   bash -c '
-    PATH="/opt/raspberry/arm-bcm2708/arm-bcm2708hardfp-linux-gnueabi/bin:${PATH}"
-      scons -Q --enable-werror --with-3rdparty=uv,openfec,sox,cpputest \
-        host=arm-bcm2708hardfp-linux-gnueabi'
+    TOOLCHAIN="arm-bcm2708hardfp-linux-gnueabi"; \
+    PATH="/opt/toolchains/${TOOLCHAIN}/bin:${PATH}"
+      scons -Q --enable-werror --with-3rdparty=uv,openfec,sox,cpputest host=${TOOLCHAIN}'
 ```
 
 Raspberry Pi 2, Banana Pi, Orange Pi (armv7)
@@ -91,9 +91,9 @@ Alternatively, you can use [`rocproject/cross-linaro`](https://hub.docker.com/r/
 $ docker run -ti --rm -u "${UID}" -v "${PWD}:${PWD}" -w "${PWD}" \
   rocproject/cross-linaro \
   bash -c '
-    PATH="/opt/linaro/bin/bin:${PATH}"
-      scons -Q --enable-werror --with-3rdparty=uv,openfec,sox,cpputest \
-        host=arm-linux-gnueabihf'
+    TOOLCHAIN="arm-linux-gnueabihf"; \
+    PATH="/opt/toolchains/${TOOLCHAIN}/bin:${PATH}"
+      scons -Q --enable-werror --with-3rdparty=uv,openfec,sox,cpputest host=${TOOLCHAIN}'
 ```
 
 Ubuntu and Debian armhf (armv7)
