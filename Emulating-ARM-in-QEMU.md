@@ -2,20 +2,27 @@
 
 Use `arm1176` cpu to emulate armv6.
 
-If you are using `arm-bcm270` toolchain, as described [here](https://github.com/roc-project/roc/wiki/Building-%28cross-compile%29#raspberry-pi-1-armv6):
 
-```
-$ SYSROOT="..../arm-bcm2708hardfp-linux-gnueabi/arm-bcm2708hardfp-linux-gnueabi"
-$ LD_LIBRARY_PATH="${SYSROOT}/lib" qemu-arm -L "${SYSROOT}" -cpu arm1176 ./executable
-```
 
 ### Raspberry Pi 2 (armv7)
 
-Use `cortex-a15` cpu to emulate armv7.
-
-If you are using `linaro` toolchain, as described [here](https://github.com/roc-project/roc/wiki/Building-%28cross-compile%29#raspberry-pi-2-banana-pi-orange-pi-armv7):
+Use `cortex-a15` cpu to emulate armv7, e.g.:
 
 ```
-$ LIBS="${TOOLCHAIN_DIR}/arm-linux-gnueabihf/libc/lib"
-$ LD_LIBRARY_PATH="${LIBS}" qemu-arm -L "${LIBS}" -cpu cortex-a15 ./executable
+$ LD_LIBRARY_PATH="${TOOLCHAIN_SYSROOT}/lib" \
+   qemu-arm -L "${TOOLCHAIN_SYSROOT}" -cpu cortex-a15 ./executable
+```
+
+If you're [using](https://github.com/roc-project/roc/wiki/Building-%28cross-compile%29#raspberry-pi-2-banana-pi-orange-pi-armv7) `rocproject/cross-linaro` Docker image for cross-compiling, you can also use it to run QEMU:
+
+```
+$ docker run -ti --rm -u "${UID}" -v "${PWD}:${PWD}" -w "${PWD}" \
+  rocproject/cross-linaro \
+  bash -c '
+    TOOLCHAIN="arm-linux-gnueabihf"; \
+    SYSROOT="/opt/toolchains/${TOOLCHAIN}/${TOOLCHAIN}"; \
+    CPU="cortex-a15"; \
+    LD_LIBRARY_PATH="${SYSROOT}/lib" qemu-arm -L "${SYSROOT}" -cpu "${CPU}" \
+      ./executable'
+
 ```
