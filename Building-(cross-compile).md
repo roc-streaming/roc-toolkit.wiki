@@ -100,7 +100,9 @@ $ docker run -ti --rm -u "${UID}" -v "${PWD}:${PWD}" -w "${PWD}" \
 
 **Compatibility with RPi 1**
 
-You could use `arm-bcm2708` (used for RPi 1) to build programs for RPi 2, since ARMv7 is backward-compatible with ARMv6. However, `linaro` toolchain is preferred since it's optimized for ARMv7. On the contrary, you can't use `linaro` toolchain for RPi 1, since since ARMv6 is not forward-compatible compatible with ARMv7.
+You could use `arm-bcm2708` (used for RPi 1) to build programs for RPi 2, since ARMv7 is backward-compatible with ARMv6. However, `linaro` toolchain is preferred since it's optimized for ARMv7.
+
+On the contrary, you can't use `linaro` toolchain for RPi 1, since since ARMv6 is not forward-compatible compatible with ARMv7.
 
 Ubuntu and Debian armhf (armv7)
 -------------------------------
