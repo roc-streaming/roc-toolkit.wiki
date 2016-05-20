@@ -4,9 +4,9 @@ Here is a log of `roc-recv` running without resampler and timing. Receiver and s
 
 ##### Results
 
-Queue size was constantly decreasing and finally playback became broken after an hour of running.
+Queue size was constantly decreasing and finally playback became disrupted after an hour of running.
 
-##### Command
+##### Commands
 
 ```
 roc-recv -vv :12345 --resampling=no --timing=no
