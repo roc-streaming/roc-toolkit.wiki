@@ -15,3 +15,7 @@
 
 * [Coding guidelines](https://github.com/roc-project/roc/wiki/Coding-guidelines)
 * [Continuous integration](https://github.com/roc-project/roc/wiki/Continuous-integration)
+
+### Samples
+
+* [Running without resampler](https://github.com/roc-project/roc/wiki/Running-without-resampler)
