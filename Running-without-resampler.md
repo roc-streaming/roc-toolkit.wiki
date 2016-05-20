@@ -18,8 +18,8 @@ roc-recv -vv :12345 --resampling=no --timing=no
 
 ##### Queue size
 
-![](https://raw.githubusercontent.com/roc-project/samples/master/no_resampler_no_timing/queue_size.png)
+[![](https://raw.githubusercontent.com/roc-project/samples/master/no_resampler_no_timing/queue_size.png)](https://github.com/roc-project/samples/blob/master/no_resampler_no_timing/queue_size.png)
 
 ##### Freq. coeff.
 
-![](https://raw.githubusercontent.com/roc-project/samples/master/no_resampler_no_timing/freq_coeff.png)
+[![](https://raw.githubusercontent.com/roc-project/samples/master/no_resampler_no_timing/freq_coeff.png)](https://github.com/roc-project/samples/blob/master/no_resampler_no_timing/freq_coeff.png)
