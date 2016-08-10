@@ -10,13 +10,13 @@ Prefer simple solutions to cute ones. Write code that introduces minimum overhea
 
 #### Be portable
 
-Write platform-independent code. If you can't, make platform-dependent part as small as posible and isolate it.
+Write platform-independent code. If you can't, make platform-dependent part as small as possible and isolate it.
 
 #### Keep code base clean
 
 Write neat code.
 
-* Fix compiler warnings and format your code. Run static analyzer from time to time, and fix its warnings too (well, if it's not going mad).
+* Fix compiler warnings and format your code. Run static analyser from time to time, and fix its warnings too (well, if it's not going mad).
 
 * Prefer platform-specific directories to #ifdef-s.
 
