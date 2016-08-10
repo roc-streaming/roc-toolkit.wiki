@@ -1,6 +1,6 @@
 ## Preface
 
-If you are going to roll your own media cast software you'll face few unevident pitfails. This paper contains description of this obstacles and measures Roc took to avoid them. 
+If you are going to roll your own media cast software you'll face few unobvious pitfalls. This paper contains description of this obstacles and measures Roc took to avoid them. 
 
 Frequency generators are not created equal. 44100 Hz generated on different sound cards (even if the cards are similar) are slightly differ in few tens of Hertz. This gives us difference in speed of samples transfer that leads to buffers overrun/underrun.
 
