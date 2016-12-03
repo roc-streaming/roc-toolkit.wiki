@@ -4,6 +4,10 @@ Receiver and sender were running on two laptops connected via ethernet.
 
 ### roc-send to roc-recv (writing to file)
 
+#### samples
+
+* [`rocsend_rocrecv_file.wav`](https://github.com/roc-project/samples/raw/master/resamplers/rocsend_rocrecv_file.wav)
+
 #### receiver
 
     $ roc-recv -vv :12345 -1 -o rocsend_rocrecv_file.wav
@@ -14,6 +18,10 @@ Receiver and sender were running on two laptops connected via ethernet.
     $ roc-send -vv <ADDR> -i sine.wav
 
 ### roc-send to roc-recv (playing to default sink, recording from monitor)
+
+#### samples
+
+* [`rocsend_rocrecv_pamon.wav`](https://github.com/roc-project/samples/raw/master/resamplers/rocsend_rocrecv_pamon.wav)
 
 #### receiver
 
@@ -27,6 +35,10 @@ Receiver and sender were running on two laptops connected via ethernet.
 
 ### roc_sink to roc-recv (writing to file)
 
+#### samples
+
+* [`rocsink_rocrecv_file.wav`](https://github.com/roc-project/samples/raw/master/resamplers/rocsink_rocrecv_file.wav)
+
 #### receiver
 
     $ roc-recv -vv :12345 -1 -o rocsink_rocrecv_file.wav
@@ -37,6 +49,10 @@ Receiver and sender were running on two laptops connected via ethernet.
     $ play -n synth 30 sine 300
 
 ### roc_sink to roc-recv (playing to default sink, recording from monitor)
+
+#### samples
+
+* [`rocsink_rocrecv_pamon.wav`](https://github.com/roc-project/samples/raw/master/resamplers/rocsink_rocrecv_pamon.wav)
 
 #### receiver
 
@@ -49,6 +65,10 @@ Receiver and sender were running on two laptops connected via ethernet.
     $ play -n synth 30 sine 300
 
 ### pulseaudio tcp (playing to default sink, recording from monitor)
+
+#### samples
+
+* [`patcp_pamon.wav`](https://github.com/roc-project/samples/raw/master/resamplers/patcp_pamon.wav)
 
 #### receiver
 
@@ -64,6 +84,10 @@ Receiver and sender were running on two laptops connected via ethernet.
     $ play -n synth 30 sine 300
 
 ### pulseaudio rtp (playing to default sink, recording from monitor)
+
+#### samples
+
+* [`partp_pamon.wav`](https://github.com/roc-project/samples/raw/master/resamplers/partp_pamon.wav)
 
 #### receiver
 
