@@ -8,9 +8,7 @@ Queue size was constantly decreasing and finally playback became disrupted after
 
 ##### Commands
 
-```
-roc-recv -vv :12345 --resampling=no --timing=no
-```
+    $ roc-recv -vv :12345 --resampling=no --timing=no
 
 ##### Logs
 
