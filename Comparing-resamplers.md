@@ -2,6 +2,16 @@
 
 Receiver and sender were running on two laptops connected via ethernet.
 
+### original sample
+
+##### samples
+
+* [`sine.wav`](https://github.com/roc-project/samples/raw/master/resamplers/sine.wav)
+
+##### command
+
+    $ sox -n -t wav -r44100 -c2 sine.wav synth 30 sine 300
+
 ### roc-send to roc-recv (writing to file)
 
 ##### samples
