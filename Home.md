@@ -22,3 +22,4 @@
 ### Samples
 
 * [Running without resampler](https://github.com/roc-project/roc/wiki/Running-without-resampler)
+* [Comparing resamplers](https://github.com/roc-project/roc/wiki/Comparing-resamplers)
