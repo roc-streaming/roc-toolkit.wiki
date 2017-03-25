@@ -27,6 +27,10 @@ You can use prebuilt `arm-bcm2708` toolchain from [github.com/raspberry/tools](h
 **Option 1: build manually**
 
 ```
+# setup directories
+$ export TOOLCHAIN_DIR=~/work/toolchain
+$ export ROC_DIR=~/work/roc
+
 # for Roc
 $ apt-get install g++ scons gengetopt
 
@@ -39,12 +43,12 @@ $ apt-get update
 $ apt-get install -y libstdc++6:i386 libgcc1:i386 zlib1g:i386
 
 # download toolchain
-$ export TOOLCHAIN_DIR=/some/dir
 $ git clone https://github.com/raspberrypi/tools.git ${TOOLCHAIN_DIR}
 $ export \
   PATH="${TOOLCHAIN_DIR}/arm-bcm2708/arm-bcm2708hardfp-linux-gnueabi/bin:${PATH}"
 
 # build Roc
+$ cd "${ROC_DIR}"
 $ scons host=arm-bcm2708hardfp-linux-gnueabi --with-3rdparty=uv,openfec,sox,cpputest
 ```
 
@@ -53,6 +57,7 @@ $ scons host=arm-bcm2708hardfp-linux-gnueabi --with-3rdparty=uv,openfec,sox,cppu
 Alternatively, you can use [`rocproject/cross-raspberry`](https://hub.docker.com/r/rocproject/cross-raspberry/) Docker image, which contains the same toolchain already installed into `/opt/toolchains`.
 
 ```
+$ cd ~/work/roc
 $ docker run -ti --rm -u "${UID}" -v "${PWD}:${PWD}" -w "${PWD}" \
   rocproject/cross-raspberry \
   bash -c '
@@ -70,6 +75,10 @@ You can use prebuilt `linaro` toolchain from [Linaro project](http://www.linaro.
 **Option 1: build manually**
 
 ```
+# setup directories
+$ export TOOLCHAIN_DIR=~/work/toolchain
+$ export ROC_DIR=~/work/roc
+
 # for Roc
 $ apt-get install g++ scons gengetopt
 
@@ -78,11 +87,11 @@ $ apt-get install libtool autoconf automake make cmake
 
 # download toolchain
 $ wget http://releases.linaro.org/components/toolchain/binaries/4.9-2016.02/arm-linux-gnueabihf/gcc-linaro-4.9-2016.02-x86_64_arm-linux-gnueabihf.tar.xz
-$ export TOOLCHAIN_DIR=/some/dir
 $ tar -C ${TOOLCHAIN_DIR} -Jf gcc-linaro-4.9-2016.02-x86_64_arm-linux-gnueabihf.tar.xz
 $ export PATH="${TOOLCHAIN_DIR}/gcc-linaro-4.9-2016.02-x86_64_arm-linux-gnueabihf/bin:${PATH}"
 
 # build Roc
+$ cd "${ROC_DIR}"
 $ scons host=arm-linux-gnueabihf --with-3rdparty=uv,openfec,sox,cpputest
 ```
 
@@ -91,6 +100,7 @@ $ scons host=arm-linux-gnueabihf --with-3rdparty=uv,openfec,sox,cpputest
 Alternatively, you can use [`rocproject/cross-linaro`](https://hub.docker.com/r/rocproject/cross-linaro/) Docker image, which contains the same toolchain already installed into `/opt/toolchains`.
 
 ```
+$ cd ~/work/roc
 $ docker run -ti --rm -u "${UID}" -v "${PWD}:${PWD}" -w "${PWD}" \
   rocproject/cross-linaro \
   bash -c '
@@ -121,4 +131,5 @@ Ubuntu 16.04 and emdebian repo [for Debian](https://wiki.debian.org/CrossToolcha
     $ apt-get install crossbuild-essential-armhf
 
     # build
+    $ cd ~/work/roc
     $ scons host=arm-linux-gnueabihf --with-3rdparty=uv,openfec,sox,cpputest
