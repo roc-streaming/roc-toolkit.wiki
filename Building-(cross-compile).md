@@ -28,8 +28,8 @@ You can use prebuilt `arm-bcm2708` toolchain from [github.com/raspberry/tools](h
 
 ```
 # setup directories
-$ export TOOLCHAIN_DIR=~/work/toolchain
-$ export ROC_DIR=~/work/roc
+$ my_toolchain_dir=~/work/toolchain
+$ my_roc_dir=~/work/roc
 
 # for Roc
 $ apt-get install g++ scons gengetopt
@@ -43,12 +43,11 @@ $ apt-get update
 $ apt-get install -y libstdc++6:i386 libgcc1:i386 zlib1g:i386
 
 # download toolchain
-$ git clone https://github.com/raspberrypi/tools.git ${TOOLCHAIN_DIR}
-$ export \
-  PATH="${TOOLCHAIN_DIR}/arm-bcm2708/arm-bcm2708hardfp-linux-gnueabi/bin:${PATH}"
+$ git clone https://github.com/raspberrypi/tools.git ${my_toolchain_dir}
+$ export PATH="${my_toolchain_dir}/arm-bcm2708/arm-bcm2708hardfp-linux-gnueabi/bin:${PATH}"
 
 # build Roc
-$ cd "${ROC_DIR}"
+$ cd "${my_roc_dir}"
 $ scons host=arm-bcm2708hardfp-linux-gnueabi --with-3rdparty=uv,openfec,sox,cpputest
 ```
 
@@ -76,8 +75,8 @@ You can use prebuilt `linaro` toolchain from [Linaro project](http://www.linaro.
 
 ```
 # setup directories
-$ export TOOLCHAIN_DIR=~/work/toolchain
-$ export ROC_DIR=~/work/roc
+$ my_toolchain_dir=~/work/toolchain
+$ my_roc_dir=~/work/roc
 
 # for Roc
 $ apt-get install g++ scons gengetopt
@@ -87,11 +86,11 @@ $ apt-get install libtool autoconf automake make cmake
 
 # download toolchain
 $ wget http://releases.linaro.org/components/toolchain/binaries/4.9-2016.02/arm-linux-gnueabihf/gcc-linaro-4.9-2016.02-x86_64_arm-linux-gnueabihf.tar.xz
-$ tar -C ${TOOLCHAIN_DIR} -Jf gcc-linaro-4.9-2016.02-x86_64_arm-linux-gnueabihf.tar.xz
-$ export PATH="${TOOLCHAIN_DIR}/gcc-linaro-4.9-2016.02-x86_64_arm-linux-gnueabihf/bin:${PATH}"
+$ tar -C ${my_toolchain_dir} -Jf gcc-linaro-4.9-2016.02-x86_64_arm-linux-gnueabihf.tar.xz
+$ export PATH="${my_toolchain_dir}/gcc-linaro-4.9-2016.02-x86_64_arm-linux-gnueabihf/bin:${PATH}"
 
 # build Roc
-$ cd "${ROC_DIR}"
+$ cd "${my_roc_dir}"
 $ scons host=arm-linux-gnueabihf --with-3rdparty=uv,openfec,sox,cpputest
 ```
 
@@ -121,10 +120,12 @@ Ubuntu and Debian armhf (armv7)
 
 Ubuntu 16.04 and emdebian repo [for Debian](https://wiki.debian.org/CrossToolchains) both provide `crossbuild-essential-armhf` package which may be used to cross-compile binaries form ARMv7. Note that resulting binary will require recent Glibc and probably can't be run on Raspbian.
 
+Here is an example for Ubuntu 14.04 (trusty):
+
     # enable armhf architecture
     $ dpkg --add-architecture armhf
 
-    # add armhf sources (replace "trusty" with your release name)
+    # add armhf sources (replace "trusty" with your distro release name)
     $ cat >> /etc/apt/sources.list
     deb [arch=armhf] http://ports.ubuntu.com/ubuntu-ports trusty-updates main restricted universe multiverse
     deb [arch=armhf] http://ports.ubuntu.com/ubuntu-ports trusty-security main restricted universe multiverse
