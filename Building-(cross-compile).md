@@ -121,6 +121,18 @@ Ubuntu and Debian armhf (armv7)
 
 Ubuntu 16.04 and emdebian repo [for Debian](https://wiki.debian.org/CrossToolchains) both provide `crossbuild-essential-armhf` package which may be used to cross-compile binaries form ARMv7. Note that resulting binary will require recent Glibc and probably can't be run on Raspbian.
 
+    # enable armhf architecture
+    $ dpkg --add-architecture armhf
+
+    # add armhf sources (replace "trusty" with your release name)
+    $ cat >> /etc/apt/sources.list
+    deb [arch=armhf] http://ports.ubuntu.com/ubuntu-ports trusty-updates main restricted universe multiverse
+    deb [arch=armhf] http://ports.ubuntu.com/ubuntu-ports trusty-security main restricted universe multiverse
+    ^D
+
+    # fetch armhf sources
+    $ apt-get update
+
     # for Roc
     $ apt-get install g++ scons gengetopt
 
