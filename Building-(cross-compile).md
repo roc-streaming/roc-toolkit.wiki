@@ -39,6 +39,7 @@ $ apt-get update
 $ apt-get install -y libstdc++6:i386 libgcc1:i386 zlib1g:i386
 
 # download toolchain
+$ export TOOLCHAIN_DIR=/some/dir
 $ git clone https://github.com/raspberrypi/tools.git ${TOOLCHAIN_DIR}
 $ export \
   PATH="${TOOLCHAIN_DIR}/arm-bcm2708/arm-bcm2708hardfp-linux-gnueabi/bin:${PATH}"
@@ -77,6 +78,7 @@ $ apt-get install libtool autoconf automake make cmake
 
 # download toolchain
 $ wget http://releases.linaro.org/components/toolchain/binaries/4.9-2016.02/arm-linux-gnueabihf/gcc-linaro-4.9-2016.02-x86_64_arm-linux-gnueabihf.tar.xz
+$ export TOOLCHAIN_DIR=/some/dir
 $ tar -C ${TOOLCHAIN_DIR} -Jf gcc-linaro-4.9-2016.02-x86_64_arm-linux-gnueabihf.tar.xz
 $ export PATH="${TOOLCHAIN_DIR}/gcc-linaro-4.9-2016.02-x86_64_arm-linux-gnueabihf/bin:${PATH}"
 
