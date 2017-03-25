@@ -24,7 +24,7 @@ Raspberry Pi 1 (armv6)
 
 You can use prebuilt `arm-bcm2708` toolchain from [github.com/raspberry/tools](https://github.com/raspberrypi/tools) repo. BCM-2708 is a chip family used in Raspberry Pi Model A, B, A+, and B+. See [RPi Hardware](http://elinux.org/RPi_Hardware).
 
-**Download manually**
+**Option 1: build manually**
 
 ```
 # for Roc
@@ -48,7 +48,7 @@ $ export \
 $ scons host=arm-bcm2708hardfp-linux-gnueabi --with-3rdparty=uv,openfec,sox,cpputest
 ```
 
-**Use Docker**
+**Option 2: build using Docker image**
 
 Alternatively, you can use [`rocproject/cross-raspberry`](https://hub.docker.com/r/rocproject/cross-raspberry/) Docker image, which contains the same toolchain already installed into `/opt/toolchains`.
 
@@ -67,7 +67,7 @@ Raspberry Pi 2, Banana Pi, Orange Pi (armv7)
 
 You can use prebuilt `linaro` toolchain from [Linaro project](http://www.linaro.org/downloads/). It provides toolchain for ARMv7, which is used in Raspberry Pi 2 and modern clones. See [RPi Hardware](http://elinux.org/RPi_Hardware) and [sunxi toolchains](http://linux-sunxi.org/Toolchain).
 
-**Download manually**
+**Option 1: build manually**
 
 ```
 # for Roc
@@ -86,7 +86,7 @@ $ export PATH="${TOOLCHAIN_DIR}/gcc-linaro-4.9-2016.02-x86_64_arm-linux-gnueabih
 $ scons host=arm-linux-gnueabihf --with-3rdparty=uv,openfec,sox,cpputest
 ```
 
-**Use Docker**
+**Option 2: build using Docker image**
 
 Alternatively, you can use [`rocproject/cross-linaro`](https://hub.docker.com/r/rocproject/cross-linaro/) Docker image, which contains the same toolchain already installed into `/opt/toolchains`.
 
