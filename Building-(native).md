@@ -53,17 +53,3 @@ Linux
 
     # build and test
     $ scons --with-3rdparty=uv,openfec,cpputest test
-
-**Centos 5**
-
-    # for developer packages
-    $ yum install epel-release
-
-    # for Roc
-    $ yum install gcc-c++ pkgconfig scons python26
-
-    # for 3rd-parties
-    $ yum install libtool autoconf automake make cmake
-
-    # build and test
-    $ python26 /usr/bin/scons --with-3rdparty=uv,openfec,sox,gengetopt,cpputest test
