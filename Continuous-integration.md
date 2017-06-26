@@ -6,8 +6,8 @@ Links:
  * [Roc on Docker Hub](https://hub.docker.com/u/rocproject/)
  * [Roc on Travis](https://travis-ci.org/roc-project)
  * [Our dockerfiles on GitHub](https://github.com/roc-project/docker-ci)
- * [Our travis configuration](.travis.yml)
- * [Our travis scripts](scripts/travis)
+ * [Our travis configuration](https://github.com/roc-project/roc/blob/master/.travis.yml)
+ * [Our travis scripts](https://github.com/roc-project/roc/tree/master/scripts/travis)
 
 You can also run CI builds locally, e.g.:
 
