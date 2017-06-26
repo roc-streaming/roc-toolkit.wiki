@@ -23,13 +23,12 @@ Configured builds:
 
 Image                        | Based on        | Platforms   | Compilers
 ---------------------------- | --------------- | ----------- | ---------
-`rocproject/ci-fedora`       | `fedora:latest` | x86_64      | *default*
-`rocproject/ci-debian`       | `debian:stable` | x86_64      | *default*
+`rocproject/ci-ubuntu:17.04` | `ubuntu:17.04`  | x86_64      | gcc-6, clang-3.8, clang-3.9
+`rocproject/ci-ubuntu:16.04` | `ubuntu:16.04`  | x86_64      | gcc-4.8, gcc-4.9, gcc-5.x, clang-3.6, clang-3.7
 `rocproject/ci-ubuntu:14.04` | `ubuntu:14.04`  | x86_64      | gcc-4.4, gcc-4.6, clang-3.4
-`rocproject/ci-ubuntu:16.04` | `ubuntu:16.06`  | x86_64      | gcc-4.8, gcc-4.9, gcc-5.x, clang-3.6, clang-3.7
-`rocproject/ci-ubuntu:nodep` | `ubuntu:16.04`  | x86_64      | *default*
-`rocproject/ci-centos:5`     | `centos:5`      | x86_64      | gcc-4.1
-`rocproject/ci-centos:7`     | `centos:7`      | x86_64      | *default*
-`rocproject/ci-empty`        | `ubuntu:16.04`  | x86_64      | *default*
+`rocproject/ci-fedora`       | `fedora:latest` | x86_64      | distro default
+`rocproject/ci-debian`       | `debian:stable` | x86_64      | distro default
+`rocproject/ci-centos`       | `centos:latest` | x86_64      | distro default
+`rocproject/ci-empty`        | `ubuntu:16.04`  | x86_64      | distro default
 `rocproject/cross-raspberry` | `debian:stable` | armv6       | gcc-4.7
 `rocproject/cross-linaro`    | `debian:stable` | armv7       | gcc-4.9
