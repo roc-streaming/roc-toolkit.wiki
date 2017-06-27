@@ -23,8 +23,8 @@ Configured builds:
 
 Image                        | Based on        | Platforms   | Compilers
 ---------------------------- | --------------- | ----------- | ---------
-`rocproject/ci-ubuntu:17.04` | `ubuntu:17.04`  | x86_64      | gcc-6, clang-3.8, clang-3.9
-`rocproject/ci-ubuntu:16.04` | `ubuntu:16.04`  | x86_64      | gcc-4.8, gcc-4.9, gcc-5.x, clang-3.6, clang-3.7
+`rocproject/ci-ubuntu:17.04` | `ubuntu:17.04`  | x86_64      | gcc-6, clang-3.9
+`rocproject/ci-ubuntu:16.04` | `ubuntu:16.04`  | x86_64      | gcc-4.8, gcc-5.x, clang-3.7
 `rocproject/ci-ubuntu:14.04` | `ubuntu:14.04`  | x86_64      | gcc-4.4, gcc-4.6, clang-3.4
 `rocproject/ci-fedora`       | `fedora:latest` | x86_64      | distro default
 `rocproject/ci-debian`       | `debian:stable` | x86_64      | distro default
