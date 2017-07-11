@@ -2,6 +2,7 @@ Table of contents
 -----------------
 
 * [Linux](#linux)
+* [MacOS](#macos)
 
 Linux
 -----
@@ -53,3 +54,15 @@ Linux
 
     # build and test
     $ scons --with-3rdparty=uv,openfec,cpputest test
+
+MacOS
+-----
+
+    # for Roc
+    $ brew install scons gengetopt sox libuv
+
+    # for 3rd-parties
+    $ brew install libtool autoconf automake make cmake
+
+    # build and test
+    $ scons --with-3rdparty=openfec,cpputest test
