@@ -21,7 +21,7 @@ Docker images contain uptodate distros with preinstalled dependencies. They are 
 
 Configured builds:
 
-Image                        | Based on        | Platforms   | Compilers
+Image                        | Based on        | Platform    | Compilers
 ---------------------------- | --------------- | ----------- | ---------
 `rocproject/ci-ubuntu:17.04` | `ubuntu:17.04`  | x86_64      | gcc-6, clang-3.9
 `rocproject/ci-ubuntu:16.04` | `ubuntu:16.04`  | x86_64      | gcc-4.8, gcc-5.x, clang-3.7
