@@ -15,7 +15,7 @@ You can build toolchain manually or using tools like [crosstool-ng](http://cross
 
 If you're using Gentoo, you can also use `crossdev`, see [Using crossdev to build toolchains in Gentoo](https://github.com/roc-project/roc/wiki/Using-crossdev-to-build-toolchains-in-Gentoo).
 
-If you don't want Roc to build its dependencies automatically, don't use `--with-3rdparty` option. Use `CXXFLAGS` and `LDFLAGS` instead and provide paths to externally built dependencies. See [INSTALL](https://github.com/roc-project/roc/blob/master/INSTALL.md) for details.
+If you don't want Roc to build its dependencies automatically, don't use `--build-3rdparty` option. Use `CXXFLAGS` and `LDFLAGS` instead and provide paths to externally built dependencies. See [INSTALL](https://github.com/roc-project/roc/blob/master/INSTALL.md) for details.
 
 If you want to run compiled tests or tools locally, see also [Emulating ARM in QEMU](https://github.com/roc-project/roc/wiki/Emulating-ARM-in-QEMU).
 
@@ -48,7 +48,7 @@ $ export PATH="${my_toolchain_dir}/arm-bcm2708/arm-bcm2708hardfp-linux-gnueabi/b
 
 # build Roc
 $ cd "${my_roc_dir}"
-$ scons host=arm-bcm2708hardfp-linux-gnueabi --with-3rdparty=uv,openfec,sox,cpputest
+$ scons --host=arm-bcm2708hardfp-linux-gnueabi --build-3rdparty=uv,openfec,sox,cpputest
 ```
 
 **Option 2: build using Docker image**
@@ -62,8 +62,8 @@ $ docker run -ti --rm -u "${UID}" -v "${PWD}:${PWD}" -w "${PWD}" \
   bash -c '
     TOOLCHAIN="arm-bcm2708hardfp-linux-gnueabi"; \
     PATH="/opt/toolchains/${TOOLCHAIN}/bin:${PATH}"
-      scons -Q --enable-werror --with-3rdparty=uv,openfec,sox,cpputest \
-        host=${TOOLCHAIN}'
+      scons -Q --build-3rdparty=uv,openfec,sox,cpputest \
+        --host=${TOOLCHAIN}'
 ```
 
 Raspberry Pi 2, Banana Pi, Orange Pi (armv7)
@@ -91,7 +91,7 @@ $ export PATH="${my_toolchain_dir}/gcc-linaro-4.9-2016.02-x86_64_arm-linux-gnuea
 
 # build Roc
 $ cd "${my_roc_dir}"
-$ scons host=arm-linux-gnueabihf --with-3rdparty=uv,openfec,sox,cpputest
+$ scons --host=arm-linux-gnueabihf --build-3rdparty=uv,openfec,sox,cpputest
 ```
 
 **Option 2: build using Docker image**
@@ -105,8 +105,8 @@ $ docker run -ti --rm -u "${UID}" -v "${PWD}:${PWD}" -w "${PWD}" \
   bash -c '
     TOOLCHAIN="arm-linux-gnueabihf"; \
     PATH="/opt/toolchains/${TOOLCHAIN}/bin:${PATH}"
-      scons -Q --enable-werror --with-3rdparty=uv,openfec,sox,cpputest \
-        host=${TOOLCHAIN}'
+      scons -Q --build-3rdparty=uv,openfec,sox,cpputest \
+        --host=${TOOLCHAIN}'
 ```
 
 **Compatibility with RPi 1**
@@ -145,4 +145,4 @@ Here is an example for Ubuntu 14.04 (trusty):
 
     # build
     $ cd ~/work/roc
-    $ scons host=arm-linux-gnueabihf --with-3rdparty=uv,openfec,sox,cpputest
+    $ scons --host=arm-linux-gnueabihf --build-3rdparty=uv,openfec,sox,cpputest
