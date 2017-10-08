@@ -7,17 +7,6 @@ Table of contents
 Linux
 -----
 
-**Ubuntu 14.04 and later, Debian Jessie and later**
-
-    # for Roc
-    $ apt-get install g++ pkg-config scons gengetopt libsox-dev
-
-    # for 3rd-parties
-    $ apt-get install libtool autoconf automake make cmake
-
-    # build and test
-    $ scons --build-3rdparty=uv,openfec,cpputest test
-
 **Ubuntu 15.10 and later**
 
     # for Roc
@@ -29,6 +18,17 @@ Linux
 
     # build and test
     $ scons --build-3rdparty=openfec test
+
+**Ubuntu 14.04 and later, Debian Jessie and later**
+
+    # for Roc
+    $ apt-get install g++ pkg-config scons gengetopt libsox-dev
+
+    # for 3rd-parties
+    $ apt-get install libtool autoconf automake make cmake
+
+    # build and test
+    $ scons --build-3rdparty=uv,openfec,cpputest test
 
 **Fedora 22 and later**
 
