@@ -16,7 +16,7 @@ Linux
     $ apt-get install libtool autoconf automake make cmake
 
     # build and test
-    $ scons --with-3rdparty=uv,openfec,cpputest test
+    $ scons --build-3rdparty=uv,openfec,cpputest test
 
 **Ubuntu 15.10 and later**
 
@@ -28,7 +28,7 @@ Linux
     $ apt-get install make cmake
 
     # build and test
-    $ scons --with-3rdparty=openfec test
+    $ scons --build-3rdparty=openfec test
 
 **Fedora 22 and later**
 
@@ -39,7 +39,7 @@ Linux
     $ dnf install make cmake
 
     # build and test
-    $ scons --with-3rdparty=openfec,cpputest test
+    $ scons --build-3rdparty=openfec,cpputest test
 
 **Centos 7 and later**
 
@@ -53,7 +53,7 @@ Linux
     $ yum install libtool autoconf automake make cmake
 
     # build and test
-    $ scons --with-3rdparty=uv,openfec,cpputest test
+    $ scons --build-3rdparty=uv,openfec,cpputest test
 
 MacOS
 -----
@@ -65,4 +65,4 @@ MacOS
     $ brew install libtool autoconf automake make cmake
 
     # build and test
-    $ scons --with-3rdparty=openfec,cpputest test
+    $ scons --build-3rdparty=openfec,cpputest test
