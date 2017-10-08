@@ -7,7 +7,7 @@ Table of contents
 Linux
 -----
 
-**Ubuntu 14.04 and later, Debian Jessie**
+**Ubuntu 14.04 and later, Debian Jessie and later**
 
     # for Roc
     $ apt-get install g++ pkg-config scons gengetopt libsox-dev
